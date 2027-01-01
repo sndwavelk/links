@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maara Duuwaru</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            background: #222;
+            color: white;
+            overflow-x: hidden;
+        }
+
+
+/* Blurred background */
+    .background {
+            position: fixed;
+            inset: -20px;
+            background:
+                linear-gradient(rgba(0,0,0,.45), rgba(0,0,0,.55)),
+                url("../images/egoistic.jpg") center/cover no-repeat;
+            filter: blur(12px);
+            z-index: -1;
+        }
+
+        /* Main music card */
+        .music-card {
+            width: 355px;
+            max-width: calc(100% - 30px);
+            margin: 30px auto 0;
+            padding: 22px 18px;
+            background: rgba(20, 20, 20, 0.72);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,.08);
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,.3);
+        }
+
+        .cover {
+            width: 185px;
+            height: 185px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-bottom: 12px;
+        }
+
+        .track-title {
+            font-size: 19px;
+            font-weight: bold;
+            margin-bottom: 6px;
+        }
+
+        .artist-name {
+            font-size: 15px;
+            color: #ccc;
+            margin-bottom: 20px;
+        }
+
+        /* Streaming buttons */
+        .platform {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            width: 100%;
+            height: 61px;
+            margin-bottom: 9px;
+            background: #111;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 18px;
+            font-weight: bold;
+            transition: .2s;
+        }
+
+        .platform:hover {
+            background: #292929;
+            transform: scale(1.02);
+        }
+
+        .platform img {
+            width: 25px;
+            height: 25px;
+            object-fit: contain;
+        }
+
+        /* Additional platforms */
+        .more-platforms {
+            display: none;
+        }
+
+        .more-platforms.show {
+            display: block;
+        }
+
+        /* Show more */
+        .show-more {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-top: 4px solid #111;
+            background: transparent;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        /* Footer */
+        footer {
+            width: 355px;
+            max-width: calc(100% - 30px);
+            margin: 210px auto 15px;
+            padding: 20px;
+            background: rgba(15,15,15,.85);
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .brand {
+            font-size: 23px;
+            letter-spacing: 4px;
+            margin-bottom: 18px;
+        }
+
+        .footer-links {
+            border-top: 1px solid #aaa;
+            padding-top: 15px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            font-size: 11px;
+            text-decoration: none;
+        }
+
+        @media(max-width: 480px) {
+            .music-card {
+                margin-top: 25px;
+            }
+
+            footer {
+                margin-top: 150px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="background">
+        <img src="md.jpeg">
+    </div>
+    <main class="music-card">
+
+        <img
+            src="md.jpg"
+            alt="Egoistic album cover"
+            class="cover"
+        >
+
+        <h1 class="track-title">
+            Maara Duuwaru
+        </h1>
+
+        <p class="artist-name">
+            DARK ANUWA
+        </p>
+
+        <!-- Main platforms -->
+
+        <a href="https://music.apple.com/lk/album/adaraneeya-wolfie-single/6853250114"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="platform">
+
+            <img src="https://cdn.simpleicons.org/applemusic/FA243C"
+                 alt="Apple Music">
+
+            Apple Music
+        </a>
+
+        <a href="https://open.spotify.com/album/7hHCi0CBswQAdHKiZkJV8O"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="platform">
+
+            <img src="https://cdn.simpleicons.org/spotify/1ED760"
+                 alt="Spotify">
+
+            Spotify
+        </a>
+
+        <!-- Additional platforms -->
+
+        <div class="more-platforms" id="morePlatforms">
+
+            <a href="https://music.youtube.com/playlist?list=OLAK5uy_meyMBcA8fGJSnZzn9Y8KEDYdJ9XjwIP-s&si=yz5HOpUs5s2dJsEW&drli=1"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="platform">
+
+                <img src="https://cdn.simpleicons.org/youtubemusic/FF0000"
+                     alt="YouTube Music">
+
+                YouTube Music
+            </a>
+
+            <a href="https://link.deezer.com/s/35oPwKIeIspa7E7YC3WC4"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="platform">
+
+                <img src="https://cdn.simpleicons.org/deezer/FFFFFF"
+                     alt="Deezer">
+
+                Deezer
+            </a>
+            <a href="https://music.amazon.com/albums/B0HX9XMV91"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="platform">
+
+                <img src="https://cdn.jsdelivr.net/npm/@thesvg/static@latest/dist/svg/amazon-music/default.svg"
+                     alt="amzn">
+
+                Amazon Music
+            </a>
+
+        </div>
+
+        <button class="show-more" id="showMore"
+                onclick="togglePlatforms()">
+
+            Show More <span id="arrow">⇓</span>
+
+        </button>
+
+    </main>
+
+    <footer>
+
+        <div class="brand">
+            🐺 | SWLK
+        </div>
+
+        <div class="footer-links">
+            <a href="https://linktr.ee/darkanuwa">Artist's Socials</a>
+            <a href="https://www.youtube.com/@Soundwave_LK">Follow SWLK</a>
+            <a href="https://sndwavelk.github.io/swlk/darkanuwa.html">Back to Artist</a>
+        </div>
+
+    </footer>
+
+    <script>
+        function togglePlatforms() {
+
+            const platforms =
+                document.getElementById("morePlatforms");
+
+            const button =
+                document.getElementById("showMore");
+
+            const arrow =
+                document.getElementById("arrow");
+
+            platforms.classList.toggle("show");
+
+            if (platforms.classList.contains("show")) {
+                button.innerHTML =
+                    'Show Less <span id="arrow">⇑</span>';
+            } else {
+                button.innerHTML =
+                    'Show More <span id="arrow">⇓</span>';
+            }
+        }
+    </script>
+
+</body>
+</html>
